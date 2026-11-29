@@ -19,8 +19,23 @@ import (
 )
 
 // apiBaseURL is the GitHub REST API root. Overridable in tests via
-// newGitHubClient (export_test.go) so probes hit httptest instead.
+// newGitHubClient (export_test.go) and at runtime via GITHUB_API_BASE_URL
+// (apiBaseFromEnv) so probes hit a stub instead.
 const apiBaseURL = "https://api.github.com"
+
+// apiBaseFromEnv returns the GitHub REST API root, overridable by
+// GITHUB_API_BASE_URL. Unset, it is apiBaseURL and behaviour is unchanged.
+//
+// The override exists so a controlled rate-limit probe can point the client at
+// http://api.github.com:8080/ — that keeps the api.github.com hostname, which
+// is what RetryHosts matches, while carrying plain HTTP to a stub. A stub on
+// any other hostname is passed straight through and produces no retry line.
+func apiBaseFromEnv() string {
+	if v := os.Getenv("GITHUB_API_BASE_URL"); v != "" {
+		return v
+	}
+	return apiBaseURL
+}
 
 // PullRequestInfo is the subset of the GitHub pull-request payload the
 // planning step needs: whether the PR is a draft and the SHA at its head.
@@ -44,7 +59,7 @@ type GitHubClient interface {
 // API. token authenticates the requests; empty means anonymous (fine for
 // public repos and for tests that stub the transport).
 func NewGitHubClient(token string) GitHubClient {
-	return newGitHubClient(token, apiBaseURL)
+	return newGitHubClient(token, apiBaseFromEnv())
 }
 
 func newGitHubClient(token, baseURL string) *httpGitHubClient {

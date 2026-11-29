@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"os"
+	"strings"
 	"time"
 
 	agentlib "github.com/bborbe/agent"
@@ -20,6 +22,17 @@ import (
 // rate_limit endpoint itself does NOT count against the rate limit
 // (per GitHub docs), so this preflight is free.
 const rateLimitURL = "https://api.github.com/rate_limit"
+
+// rateLimitURLFromEnv derives the token-check endpoint from the same
+// GITHUB_API_BASE_URL override the REST client reads, so one variable moves
+// both clients. A preflight left on real GitHub would fail the agent before
+// the REST call ever reached the stub, producing no retry line at all.
+func rateLimitURLFromEnv() string {
+	if v := os.Getenv("GITHUB_API_BASE_URL"); v != "" {
+		return strings.TrimSuffix(v, "/") + "/rate_limit"
+	}
+	return rateLimitURL
+}
 
 // authenticatedLimitFloor is the minimum rate-limit a healthy token returns.
 // Anonymous = 60/hr; PAT = 5000/hr. Below this floor the token is degraded
@@ -48,7 +61,7 @@ type ghTokenCheckStep struct {
 // token from env (passed by main → factory). Empty means the step fails fast
 // on the first run.
 func NewGHTokenCheckStep(ghToken string) agentlib.Step {
-	return newGHTokenCheckStep(ghToken, rateLimitURL)
+	return newGHTokenCheckStep(ghToken, rateLimitURLFromEnv())
 }
 
 // newGHTokenCheckStep is the concrete constructor — exposed for tests
