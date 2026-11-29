@@ -180,3 +180,58 @@ var _ = Describe("GitHubClient", func() {
 		Expect(atomic.LoadInt32(&requests)).To(Equal(int32(1)))
 	})
 })
+
+var _ = Describe("GITHUB_API_BASE_URL seam", func() {
+	var ctx context.Context
+
+	BeforeEach(func() {
+		ctx = context.Background()
+		GinkgoT().Setenv("GH_TOKEN", "")
+	})
+
+	It("keeps api.github.com when GITHUB_API_BASE_URL is unset", func() {
+		GinkgoT().Setenv("GITHUB_API_BASE_URL", "")
+		Expect(pkg.APIBaseFromEnv()).To(Equal("https://api.github.com"))
+		Expect(pkg.RateLimitURLFromEnv()).To(Equal("https://api.github.com/rate_limit"))
+	})
+
+	It("redirects the production client's REST calls at the override", func() {
+		// The seam exists so a controlled rate-limit probe can reach a stub
+		// through the *production* constructor — a test-only constructor proves
+		// nothing about what the deployed binary reads.
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			Expect(r.URL.Path).To(Equal("/repos/bborbe/sandbox/pulls/7"))
+			_, _ = w.Write([]byte(`{"draft":true,"head":{"sha":"abc123"}}`))
+		}))
+		DeferCleanup(srv.Close)
+		GinkgoT().Setenv("GITHUB_API_BASE_URL", srv.URL)
+
+		info, err := pkg.NewGitHubClient("").GetPullRequest(ctx, "bborbe", "sandbox", 7)
+		Expect(err).To(BeNil())
+		Expect(info.HeadSHA).To(Equal("abc123"))
+	})
+
+	It("redirects the production token-check step at the override", func() {
+		// The preflight runs before every phase, so a preflight left on real
+		// GitHub fails the agent before the REST call ever reaches the stub.
+		var hit int32
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			Expect(r.URL.Path).To(Equal("/rate_limit"))
+			atomic.AddInt32(&hit, 1)
+			_, _ = w.Write([]byte(`{"resources":{"core":{"limit":5000,"remaining":5000}}}`))
+		}))
+		DeferCleanup(srv.Close)
+		GinkgoT().Setenv("GITHUB_API_BASE_URL", srv.URL)
+
+		_, err := pkg.NewGHTokenCheckStep("tok").Run(ctx, nil)
+		Expect(err).To(BeNil())
+		Expect(atomic.LoadInt32(&hit)).To(Equal(int32(1)))
+	})
+
+	It("derives the token-check URL from the same override", func() {
+		// One env var must move both clients; a preflight left on real GitHub
+		// would fail before the REST call ever reached the stub.
+		GinkgoT().Setenv("GITHUB_API_BASE_URL", "http://api.github.com:8080/")
+		Expect(pkg.RateLimitURLFromEnv()).To(Equal("http://api.github.com:8080/rate_limit"))
+	})
+})
