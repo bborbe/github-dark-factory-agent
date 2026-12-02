@@ -1,0 +1,784 @@
+[15:31:59] [init] session=a076b0e9 model=deepseek-v4-flash-max[1m] cwd=/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c tools=25
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:00] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] [system: thinking_tokens]
+[15:32:01] 💭 The user wants me to audit a dark-factory prompt. I need to invoke the prompt-auditor agent via the Agent tool with subagent_type: prompt-auditor. Also need to check the project's declared pre-approve gate by reading CLAUDE.md.
+
+Let me do these in parallel: invoke the agent and read CLAUDE.md.
+
+The prompt path is prompts/2-spec-001-wire-github-api-recorder.md. Let me invoke the agent with that path and read CLAUDE.md.
+
+Let me first find CLAUDE.md location. Primary working directory is the repo r…
+[15:32:03] [agent:prompt-auditor] Audit dark-factory prompt
+    prompt: Audit the dark-factory prompt file at prompts/2-spec-001-wire-github-api-recorder.md (resolve relative to the repo root /home/node/.cache/github-dark-factory-a…
+[15:32:03] ⚠ [Agent] error: Agent type 'prompt-auditor' not found. Available agents: claude, coding:agent-auditor, coding:architecture-dimensions-assistant, coding:ast-grep-runner, coding:coding-guidelines-finder, coding:context7-library-checker, coding:go-architecture-assistant, coding:go-context-assistant, coding:go-error-assistant, coding:go-factory-pattern-assistant, coding:go-http-handler-assistant, coding:go-metrics-a…
+[15:32:03] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/CLAUDE.md
+[15:32:03] ⚠ [Read] error: File does not exist. Note: your current working directory is /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c.
+[15:32:03] [system: thinking_tokens]
+[15:32:03] [system: thinking_tokens]
+[15:32:03] [system: thinking_tokens]
+[15:32:04] [system: thinking_tokens]
+[15:32:04] [system: thinking_tokens]
+[15:32:04] [system: thinking_tokens]
+[15:32:04] [system: thinking_tokens]
+[15:32:04] [system: thinking_tokens]
+[15:32:04] [system: thinking_tokens]
+[15:32:04] [system: thinking_tokens]
+[15:32:04] [system: thinking_tokens]
+[15:32:04] 💭 The agent type is `dark-factory:prompt-auditor`, not `prompt-auditor`. Let me retry with that. Also need to find CLAUDE.md — it doesn't exist at repo root. Let me search for it.
+[15:32:06] [agent:dark-factory:prompt-auditor] Audit dark-factory prompt
+    prompt: Audit the dark-factory prompt file at prompts/2-spec-001-wire-github-api-recorder.md (resolve relative to the repo root /home/node/.cache/github-dark-factory-a…
+[15:32:06] [system: task_started]
+[15:32:06] $ find /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c -maxdepth 2 -iname 'CLAUDE.md' -o -maxdepth 2 -iname 'README.md' | head -20
+[15:32:08] [system: task_progress]
+[15:32:08] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/prompts/2-spec-001-wire-github-api-recorder.md
+[15:32:08] [system: task_progress]
+[15:32:08] $ ls -la && echo "---PROMPTS---" && ls -la prompts/ && echo "---CONFIG---" && cat .dark-factory.yaml 2>/dev/null
+[15:32:08]   → 164 lines read
+[15:32:12] [system: task_progress]
+[15:32:12] $ echo "=== SPECS ===" && find specs -type f | sort && echo "=== PROMPTS ===" && find prompts -type f | sort && echo "=== pkg files ===" && ls pkg/ && echo "=== cmd ===" && find cmd -type f | sort && e…
+[15:32:12] [system: task_progress]
+[15:32:12] $ which dark-factory; dark-factory config 2>&1 | head -50
+[15:32:16] [system: task_progress]
+[15:32:16] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/specs/in-progress/001-github-api-counters.md
+[15:32:16] [system: task_progress]
+[15:32:16] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/prompts/in-progress/001-spec-001-github-api-metrics.md
+[15:32:16]   → 295 lines read
+[15:32:16]   → 94 lines read
+[15:32:18] [system: task_progress]
+[15:32:18] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/pkg/github.go
+[15:32:18] [system: task_progress]
+[15:32:18] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/pkg/steps_gh_token.go
+[15:32:18] [system: task_progress]
+[15:32:18] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/pkg/export_test.go
+[15:32:18]   → 108 lines read
+[15:32:18]   → 185 lines read
+[15:32:18]   → 196 lines read
+[15:32:26] [system: task_progress]
+[15:32:26] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/pkg/factory/factory.go
+[15:32:26] [system: task_progress]
+[15:32:26] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/cmd/run-task/main.go
+[15:32:26]   → 188 lines read
+[15:32:26]   → 170 lines read
+[15:32:28] [system: task_progress]
+[15:32:28] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/main.go
+[15:32:28] [system: task_progress]
+[15:32:28] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/main_internal_test.go
+[15:32:28]   → 361 lines read
+[15:32:28]   → 183 lines read
+[15:32:39] [system: task_progress]
+[15:32:39] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== NewGitHubClient call sites ==="; rg -n 'NewGitHubClient' --glob '*.go'\necho "=== NewGitHubClientWi…
+[15:32:39] [system: task_progress]
+[15:32:39] $ echo "=== coding docs referenced ==="\nls -la /home/node/.claude/plugins/marketplaces/coding/docs/go-factory-pattern.md /home/node/.claude/plugins/marketplaces/coding/docs/go-error-wrapping-guide.md …
+[15:32:39] ⚠ [bash output]
+- chore: remove 10 stale vulnerability ignores (withdrawn advisory, module absent from go.mod, or version outside the affected range)
+
+## v0.8.5
+
+- fix: bump the baked dark-factory pin from `v0.199.6` to `v0.199.7`, which stashes the dirty spec bookkeeping around the branch workflow's `git merge origin/<default>` sync. `syncWithRemoteViaDeps` fetched and merged before `setupInPlaceBranch` persisted the generator's spec-status write, so `git merge` aborted with `Your local changes to the following files would be overwritten by merge: specs/in-progress/…`; the prompt failed permanently, the lifecycle drain aborted, and the agent exited 1 — surfaced as a bare `pod_crash_no_stdout`. `syncWithRemoteViaDeps` now stashes `SpecBookkeepingPrefixes` before the merge and pops after. Both the CLI build and the plugin marketplace clone move together, since they are pinned to the same `DARK_FACTORY_VERSION`.
+
+## v0.8.4
+
+- fix: bump the baked dark-factory pin from `v0.199.5` to `v0.199.6`, which approves a generated prompt set in the order the prompt-creator prefixed it. `diffFiles` ranged over the inbox snapshot map, and the auto-approve loop approves one prompt at a time — `ApproveFromInbox` strips the creator's prefix and `NormalizeFilenames` assigns the next free number — so execution numbers were assigned in Go's randomised map order. A spec declaring `service → route → hardening` came out `186-route` / `187-hardening` / `188-service`, running the hardening prompt before the service it exercises. `diffFiles` now sorts by the numeric prefix on each filename (parsed, so `10-` follows `2-`), unprefixed last, full path as the tie-break. Both the CLI build and the plugin marketplace clone move together, since they are pinned to the same `DARK_FACTORY_VERSION`.
+=== Makefile precommit ===
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:3:default: precommit
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:5:.PHONY: precommit
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:6:precommit:
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:8:		echo "precommit $${i}"; \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:9:		(cd $(CURDIR)/$$i && make precommit) || exit 1; \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:83:# gocommit: Commit only if dirty, run precommit, soft reset on failure.
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:88:		echo "precommit + commit started for $${dir}" && \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:91:		(make precommit && \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:94:		echo "nothing changed after precommit => skip" || \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:95:		(git commit -m"make precommit of $${dir}" -- . && \
+[15:33:19] [system: task_progress]
+[15:33:19] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/pkg/github_test.go (offset=195, limit=45)
+[15:33:19] [system: task_progress]
+[15:33:19] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/pkg/factory/factory_test.go
+[15:33:19] [system: task_progress]
+[15:33:19] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== other http.Client / RoundTrip / .Do in pkg ==="\nrg -n 'http\.Client|\.Do\(|RoundTrip|http\.NewRequ…
+[15:33:19]   → 43 lines read
+[15:33:19]   → 145 lines read
+[15:33:19] ⚠ [bash output]
+- fix: bump the baked dark-factory pin from `v0.199.5` to `v0.199.6`, which approves a generated prompt set in the order the prompt-creator prefixed it. `diffFiles` ranged over the inbox snapshot map, and the auto-approve loop approves one prompt at a time — `ApproveFromInbox` strips the creator's prefix and `NormalizeFilenames` assigns the next free number — so execution numbers were assigned in Go's randomised map order. A spec declaring `service → route → hardening` came out `186-route` / `187-hardening` / `188-service`, running the hardening prompt before the service it exercises. `diffFiles` now sorts by the numeric prefix on each filename (parsed, so `10-` follows `2-`), unprefixed last, full path as the tie-break. Both the CLI build and the plugin marketplace clone move together, since they are pinned to the same `DARK_FACTORY_VERSION`.
+=== Makefile precommit ===
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:3:default: precommit
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:5:.PHONY: precommit
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:6:precommit:
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:8:		echo "precommit $${i}"; \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:9:		(cd $(CURDIR)/$$i && make precommit) || exit 1; \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:83:# gocommit: Commit only if dirty, run precommit, soft reset on failure.
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:88:		echo "precommit + commit started for $${dir}" && \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:91:		(make precommit && \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:94:		echo "nothing changed after precommit => skip" || \
+/home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/Makefile.folder:95:		(git commit -m"make precommit of $${dir}" -- . && \
+[15:33:19] [system: task_progress]
+[15:33:19] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/pkg/github_test.go (offset=195, limit=45)
+[15:33:19] [system: task_progress]
+[15:33:19] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/pkg/factory/factory_test.go
+[15:33:19] [system: task_progress]
+[15:33:19] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== other http.Client / RoundTrip / .Do in pkg ==="\nrg -n 'http\.Client|\.Do\(|RoundTrip|http\.NewRequ…
+[15:33:19]   → 43 lines read
+[15:33:19]   → 145 lines read
+[15:33:29] [system: task_progress]
+[15:33:29] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== prior audit log for prompt 1 (tail) ==="\ntail -120 specs/log/audit-001-github-api-counters-1-spec-…
+[15:33:29] ⚠ [bash output]
+# version 5. The target therefore dies with `internal error: package "context" without
+# types was imported`, on every repo, at any go.mod directive. It is NOT repairable by
+# editing this repo's graph: `ensure` runs `go mod tidy` first, and tidy strips a require
+# nothing imports. errcheck is embedded in golangci-lint instead (see .golangci.yml →
+# settings.errcheck, which carries the equivalent exclude-functions for the old
+# `-ignore '(Close|Write|Fprint)'` flag).
+
+VULNCHECK_IGNORE ?= GO-2026-5932
+
+.PHONY: vulncheck
+vulncheck:
+	@PKGS="$(shell go list -mod=mod ./... | grep -v /vendor/)"; \
+	IGNORE_JSON=$$(printf '%s\n' $(VULNCHECK_IGNORE) | jq -R . | jq -s .); \
+	REMAIN=$$(go run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) -format json $$PKGS 2>/dev/null | \
+		jq -rs --argjson ignore "$$IGNORE_JSON" \
+			'(map(select(.osv != null)) | map({key: .osv.id, value: (.osv.summary // "")}) | from_entries) as $$sum | \
+			 map(select(.finding != null) | .finding) | \
+			 map(select(.osv as $$o | $$ignore | index($$o) | not)) | \
+			 map("\(.osv)\t\(.trace[-1].module)@\(.trace[-1].version) -> \(.fixed_version)\t\($$sum[.osv] // "")") | \
+			 unique | .[]'); \
+[15:34:35] [system: task_progress]
+[15:34:35] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== libhttp retry in module cache ==="\nfind /home/node/go/pkg/mod/github.com/bborbe -maxdepth 2 -type …
+[15:34:35] ⚠ [bash output]
+// NOTE: Explicit "Compiles" spec removed because spawning a child
+// process from this race-instrumented test binary segfaults on the
+// GH Actions runner (works locally; only reproduces on Linux CI under
+// -race). The test binary itself IS package main built — if main.go
+// does not compile, `go test` fails immediately, so the assertion is
+// redundant. See vault note [[Github Workflow Actions]] gotchas.
+
+func TestSuite(t *testing.T) {
+	time.Local = time.UTC
+	format.TruncatedDiff = false
+	RegisterFailHandler(Fail)
+	suiteConfig, reporterConfig := GinkgoConfiguration()
+	suiteConfig.Timeout = 60 * time.Second
+	RunSpecs(t, "Main Suite", suiteConfig, reporterConfig)
+}
+=== other Create callers in tests ===
+./pkg/factory/factory_test.go:19:var _ = Describe("CreateAgentProvider", func() {
+./pkg/factory/factory_test.go:27:		provider = factory.CreateAgentProvider(
+./pkg/factory/factory_test.go:130:var _ = Describe("CreateAgent", func() {
+./pkg/factory/factory_test.go:132:		agent := factory.CreateAgent(
+[15:34:38] [system: task_progress]
+[15:34:38] [read] /home/node/go/pkg/mod/github.com/bborbe/http@v1.28.1/http_roundtripper-retry-backoff.go (offset=105, limit=100)
+[15:34:38] [system: task_progress]
+[15:34:38] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== go.mod libhttp version ==="; grep -n 'bborbe/http' go.mod\necho "=== steps_gh_token_test head ===";…
+[15:34:38]   → 99 lines read
+[15:34:38] ⚠ [bash output]
+task_identifier: bd4d883b-1234-5678-abcd-123456789012
+repo: noslash
+---
+body
+`
+		result := run(task)
+		Expect(result.Status).To(Equal(agentlib.AgentStatusNeedsInput))
+		Expect(result.Message).To(ContainSubstring("owner/name"))
+	})
+})
+
+var _ = Describe("constructors", func() {
+	It("NewGitHubClient returns a non-nil client", func() {
+		Expect(pkg.NewGitHubClient("")).NotTo(BeNil())
+	})
+
+	It("NewClaudeProber returns a non-nil prober", func() {
+		Expect(pkg.NewClaudeProber(claudelib.ClaudeConfigDir(""))).NotTo(BeNil())
+	})
+})
+[15:35:08] [system: task_progress]
+[15:35:08] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== PUSHGATEWAY_URL / TASK_TYPE / CLUSTER in docs/readme ==="\nrg -n 'PUSHGATEWAY_URL|TASK_TYPE|CLUSTER…
+[15:35:08] [system: task_progress]
+[15:35:08] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== github_test full call-site lines ==="\nrg -n 'NewGitHubClientWithBaseURL|NewGitHubClient\(' pkg/git…
+[15:35:08] ⚠ [bash output]
+161:		Expect(err.Error()).To(ContainSubstring("HTTP 429"))
+167:	It("does not retry a plain 403", func() {
+179:		Expect(err.Error()).To(ContainSubstring("HTTP 403"))
+=== steps_stub_test ===
+
+	It("ai_review ShouldRun returns true (routing must never be skipped)", func() {
+		step := pkg.NewAIReviewStep(nil, nil, nil)
+		shouldRun, err := step.ShouldRun(ctx, nil)
+		Expect(err).To(BeNil())
+		Expect(shouldRun).To(BeTrue())
+	})
+
+	It("step names are stable lower-kebab identifiers", func() {
+		Expect(pkg.NewExecutionStep(nil, nil, "", nil).Name()).To(Equal("df-execution"))
+		Expect(pkg.NewAIReviewStep(nil, nil, nil).Name()).To(Equal("df-ai-review"))
+		Expect(pkg.NewPlanningStep(nil, nil).Name()).To(Equal("df-planning"))
+		Expect(pkg.NewClaudeAuthStep(nil).Name()).To(Equal("verify-claude-auth"))
+		Expect(pkg.NewGHTokenCheckStep("").Name()).To(Equal("verify-gh-token"))
+	})
+})
+[15:35:19] [system: task_progress]
+[15:35:19] [read] /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c/README.md (offset=25, limit=55)
+[15:35:19] [system: task_progress]
+[15:35:19] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== go version / go.mod head ==="; head -5 go.mod\necho "=== is there a metrics doc in project docs? ==…
+[15:35:19]   → 54 lines read
+[15:35:19] ⚠ [bash output]
+=== go version / go.mod head ===
+module github.com/bborbe/github-dark-factory-agent
+
+go 1.27.4
+
+require (
+=== is there a metrics doc in project docs? ===
+docs/design.md
+=== coding docs list (metrics/testing/composition) ===
+go-composition.md
+go-error-wrapping-guide.md
+go-factory-pattern.md
+go-functional-composition-pattern.md
+go-json-error-handler-guide.md
+go-prometheus-metrics-guide.md
+go-test-types-guide.md
+go-testing-guide.md
+go-time-injection.md
+python-factory-pattern.md
+test-pyramid-triggers.md
+[15:35:32] [system: task_progress]
+[15:35:32] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== changelog guide: unreleased/frozen ==="\nrg -n 'Unreleased|frozen|preamble|^## |Keep a Changelog|fe…
+[15:35:45] [system: task_progress]
+[15:35:45] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== git status ==="; git status --short\necho "=== git log -1 ==="; git log --oneline -1\necho "=== CHA…
+[15:35:51] [system: task_progress]
+[15:35:51] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== recorder symbols ==="\nrg -n 'func NewGitHubAPIRecorder|type GitHubAPIRecorder|type GitHubAPILabels…
+[15:36:32] [system: task_progress]
+[15:36:32] $ cd /home/node/.cache/github-dark-factory-agent/work/be2ba183-72a3-4671-99d8-7095d351576c\necho "=== md refs to changed funcs ==="\nrg -n 'NewGitHubClient|NewGHTokenCheckStep|CreateGitHubClient' --glo…
+[15:36:32] ⚠ [bash output]
+=== prompt lines 25-39 ===
+<context>
+Read these first:
+- `pkg/githubapimetrics.go` — the recorder, `GitHubAPILabels`, and the bucket/host helpers added in the previous prompt.
+- `pkg/github.go` — `NewGitHubClient` / `newGitHubClient` and the `httpGitHubClient` struct.
+- `pkg/steps_gh_token.go` — `NewGHTokenCheckStep` / `newGHTokenCheckStep` and the `ghTokenCheckStep` struct.
+- `pkg/export_test.go` — the test seams `NewGitHubClientWithBaseURL` and `NewGHTokenCheckStepWithURL`.
+- `pkg/factory/factory.go` — `CreateGitHubClient`, `CreateAgent`, `CreateAgentProvider`.
+- `main.go` — the Kafka entry point; `Run` builds the registry and pusher and calls the factory.
+- `cmd/run-task/main.go` — the local CLI entry point; a second caller of the same factory functions.
+- `/home/node/.claude/plugins/marketplaces/coding/docs/go-factory-pattern.md` — factory conventions.
+- `/home/node/.claude/plugins/marketplaces/coding/docs/go-error-wrapping-guide.md` — error style.
+- `/home/node/.claude/plugins/marketplaces/coding/docs/changelog-guide.md` — the `## Unreleased` entry format.
+
+Both HTTP clients are the ONLY GitHub REST call sites in this binary. There is no separate `cmd/*/main.go` smoke-test binary beyond `cmd/run-task`, which must also be updated.
+</context>
+=== git remote ===
+https://github.com/bborbe/github-dark-factory-agent.git
+=== workflow/hideGit ===
+workflow: direct
+[15:38:43] [system: task_updated]
+[15:38:43] [system: task_notification]
+[15:38:43]   ← agent reply: # Prompt Audit Report: Route every GitHub REST call through the shared recorder
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:44] [system: thinking_tokens]
+[15:38:45] [system: thinking_tokens]
+[15:38:45] [system: thinking_tokens]
+[15:38:45] [system: thinking_tokens]
+[15:38:45] [system: thinking_tokens]
+[15:38:45] [system: thinking_tokens]
+[15:38:45] [system: thinking_tokens]
+[15:38:45] [system: thinking_tokens]
+[15:38:45] [system: thinking_tokens]
+[15:38:45] 💭 The audit is complete. Now I need to check the project's declared pre-approve gate. There's no CLAUDE.md at root. Let me check for CLAUDE.md elsewhere (maybe in .claude/ or docs) and check README for Release Checklist. Also check .dark-factory.yaml for config (autoRelease).
+
+Let me search more broadly.
+[15:38:49] $ find . -maxdepth 3 \( -iname 'CLAUDE.md' -o -iname 'AGENTS.md' -o -iname '.dark-factory.yaml' -o -iname '.dark-factory.yml' \) -not -path './.git/*' 2>/dev/null; echo '--- README checklist grep ---';…
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:50] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] [system: thinking_tokens]
+[15:38:51] 💭 The root CLAUDE.md doesn't exist. There's agent/.claude/CLAUDE.md — that's probably a template for generated agent projects, not the project's own instructions. Let me check it for a Release Checklist, but likely not the right one. Let me read it and .dark-factory.yaml. Also, the instructions say "Read the project CLAUDE.md for a 'Release Checklist' section or any 'before dark-factory prompt approve' instruction, plus any doc it links". There's no root CLAUDE.md. Let me check agent/.claude/CLAUD…
+[15:38:52] $ echo '=== agent/.claude/CLAUDE.md (first 60) ==='; head -60 agent/.claude/CLAUDE.md; echo; echo '=== .dark-factory.yaml ==='; cat .dark-factory.yaml; echo; echo '=== root-level docs dirs ==='; ls -d …
+[15:38:52] ⚠ [bash output]
+- Do not write outside designated output paths
+- Treat input data as confidential — no raw data in logs
+
+=== .dark-factory.yaml ===
+workflow: direct
+pr: false
+autoMerge: false
+autoRelease: false
+autoGeneratePrompts: true
+defaultBranch: master
+validationPrompt: docs/dod.md
+
+=== root-level docs dirs ===
+docs
+./README.md
+./CHANGELOG.md
+./docs/claude-oauth-setup.md
+./docs/creating-claude-agents.md
+./docs/design.md
+./docs/dod.md
+[15:38:52] [system: thinking_tokens]
+[15:38:52] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:53] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] [system: thinking_tokens]
+[15:38:54] 💭 There's `validationPrompt: docs/dod.md`. That could be the pre-approve gate? Actually validationPrompt is likely the spec validation prompt. Let me check docs/dod.md for a Release Checklist / before prompt approve. Also there's no root CLAUDE.md, so no "Release Checklist" section there. Let me grep docs/dod.md and README.
+
+The task's gate check: "Read the project CLAUDE.md for a 'Release Checklist' section or any 'before dark-factory prompt approve' instruction, plus any doc it links". No projec…
+[15:38:55] $ echo '=== docs/dod.md ==='; cat docs/dod.md; echo; echo '=== grep for pre-approve gate across repo (excl .git/prompts/specs/log) ==='; grep -rniE 'release checklist|before .*prompt approve|prompt app…
+[15:38:55] ⚠ [bash output]
+=== docs/dod.md ===
+# Definition of Done
+
+The validation prompt dark-factory runs against each executed prompt before it
+marks the prompt complete. A change is Done only when every box holds.
+
+- [ ] Builds: `make precommit` exits 0 (generate + format + test + lint + vet + gosec + coverage).
+- [ ] Tests: new/changed behavior has Ginkgo coverage; boundaries are mocked (counterfeiter), the framework Agent is not.
+- [ ] Scope: the diff touches only what the spec asked for; no unrelated files.
+- [ ] Errors: wrapped via `github.com/bborbe/errors`; no bare `return err`, no `fmt.Errorf`.
+- [ ] Escalation doctrine: failure paths return `Status: failed`/`needs_input` without mutating `assignee`/`status` or writing a `## Failure` section.
+- [ ] Docs: user-facing behavior changes are reflected in `docs/` and the CHANGELOG `## Unreleased` section.
+
+=== grep for pre-approve gate across repo (excl .git/prompts/specs/log) ===
+docs/design.md:72:The execution phase runs dark-factory with `--auto-approve-prompts`. This is the intended bookend design, not a blind approval. The flag triggers dark-factory's spec-078 audit-then-approve: each auto-generated prompt is AUDITED headlessly and approved only if the audit passes (fail-closed — a failing audit stops the spec and the agent escalates). The blast radius is bounded by four independent gates: (a) the human pre-approves the SPEC on the draft PR before the agent runs (first bookend); (b) the spec-078 fail-closed audit gate on every generated prompt; (c) this agent's ai_review diff-vs-spec sanity check before `human_review`; (d) the human's draft→ready flip on the PR (final bookend). The execution pod is single-tenant and ephemeral, so a rogue prompt cannot reach beyond the one PR branch. dark-factory has no per-prompt-id allowlist (`--auto-approve-prompt-ids` does not exist) — the audit gate IS the allowlist.
+[15:38:55] [system: thinking_tokens]
+[15:38:55] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:56] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:57] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:58] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:38:59] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:00] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:01] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:02] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] [system: thinking_tokens]
+[15:39:03] 💭 So the project does not declare a "Release Checklist" or "before prompt approve" gate in a CLAUDE.md (no root CLAUDE.md exists). But it has docs/dod.md which is the validation prompt run after execution — that's a post-execution gate, not a pre-approve gate. There is design.md mentioning the audit gate (spec-078) and human pre-approval of spec, but not a pre-approve checklist for prompts.
+
+The gate check categories: satisfied, not yet walked, or none declared. Since no CLAUDE.md Release Checklis…
+[15:39:10] ## Audit verdict: `prompts/2-spec-001-wire-github-api-recorder.md`
+
+**Score: 4/10 — Significant Issues. Do not approve as-is** (6 blockers, 5 majors, 5 minors). The prompt was written against an older tree: it names the wrong env-delegation helpers, drops the retry transport, misses two compile-breaking call sites, and anchors the CHANGELOG on a stale version.
+
+### Blockers (must fix before approval)
+
+| # | Finding |
+|---|---------|
+| **B1** | Two missed call sites → compile failure: `pkg/github_test.go:209` `NewGitHubClient("")` and `:226` `NewGHTokenCheckStep("tok")`. |
+| **B2** | `NewGitHubClient` told to delegate to `apiBaseURL`, but the code uses `apiBaseFromEnv()` — breaks the `GITHUB_API_BASE_URL` override and its test. |
+| **B3** | `NewGHTokenCheckStep` told to delegate to `rateLimitURL`, but code uses `rateLimitURLFromEnv()` — same regression. |
+| **B4** | `client := &http.Client{Timeout: …}` discards `Transport: retryTransportFor(...)` — disables rate-limit retry; existing retry tests fail. |
+| **B5** | Recorder wired **outside** the retry loop → retries undercounted and retried 429/403 never hit `github_api_rate_limited_total`, contradicting the spec's "counted per attempt" failure mode. Fix by placing the recorder *inside* `retryTransportFor` as its base. |
+| **B6** | Changelog step anchors on `## v0.8.7` (top is `## v0.10.0`) and would create a duplicate `## Unreleased` (one already exists). |
+
+The agent supplied exact find/replace text for all six, including refactoring `retryTransportFor(apiBase)` → `retryTransportFor(apiBase, base http.RoundTripper)`.
+
+### Majors
+- **M1** — Host-absolute doc paths `/home/node/.claude/...` with no declared mount → use doc names instead.
+- **M2** — Disallowed inbox frontmatter field `branch` → delete it (dark-factory assigns the branch on approve).
+- **M3** — Wrong call-site counts: `github_test.go` has **9** (not 5), `steps_gh_token_test.go` has **7** (not 6).
+- **M4** — New `CLUSTER` env var not added to the README "Env Vars" table.
+- **M5** — No retry-path integration test (429→200 asserting per-attempt counts); `newGitHubAPIRecorder` and the nil branches untested.
+
+### Minors
+m1 objective is implementation-level; m2 integration-test framework unspecified; m3 missing metrics/testing guide refs; m4 inlined ~30-line `RoundTripper`; m5 no coverage expectation.
+
+### What's good
+All required XML sections present, plain-language summary, spec-copied constraints including "Do NOT commit", `make precommit` verification, correct identification of the two REST call sites, and a token-safe `credentialLabel`.
+
+---
+
+## Pre-approve gate status: **none declared**
+
+- **No project `CLAUDE.md`** exists at the repo root (only `agent/.claude/CLAUDE.md`, which is a headless-agent guardrail template, not project instructions). No "Release Checklist" or "before `dark-factory prompt approve`" instruction anywhere in the repo.
+- `docs/dod.md` is the **post-execution** validation prompt (`validationPrompt` in `.dark-factory.yaml`), not a pre-approve checklist.
+- `autoRelease: false`, so approval does **not** auto-ship — there is a later checkpoint. The autoRelease risk described in the command does not apply here.
+
+**Bottom line:** gate is *none declared*, but the audit itself is blocking. Fix B1–B6 and re-run `make precommit` before approving; M1–M5 are quick follow-ups. Note the shared worktree is mid-run on sibling prompt 1 (it has created `pkg/githubapimetrics.go`, `pkg/export_test.go` accessors, and an `## Unreleased` section) — the prompt's references to those symbols resolve, but that's what makes B6 (duplicate `## Unreleased`) live now.
+[15:39:10] result: ## Audit verdict: `prompts/2-spec-001-wire-github-api-recorder.md`
+
+**Score: 4/10 — Significant Issues. Do not approve as-is** (6 blockers, 5 majors, 5 minors). The prompt was written against an older tree: it names the wrong env-delegation helpers, drops the retry transport, misses two compile-breaking call sites, and anchors the CHANGELOG on a stale version.
+
+### Blockers (must fix before approval)
+
+| # | Finding |
+|---|---------|
+| **B1** | Two missed call sites → compile failure: `pkg/github_test.go:209` `NewGitHubClient("")` and `:226` `NewGHTokenCheckStep("tok")`. |
+| **B2** | `NewGitHubClient` told to delegate to `apiBaseURL`, but the code uses `apiBaseFromEnv()` — breaks the `GITHUB_API_BASE_URL` override and its test. |
+| **B3** | `NewGHTokenCheckStep` told to delegate to `rateLimitURL`, but code uses `rateLimitURLFromEnv()` — same regression. |
+| **B4** | `client := &http.Client{Timeout: …}` discards `Transport: retryTransportFor(...)` — disables rate-limit retry; existing retry tests fail. |
+| **B5** | Recorder wired **outside** the retry loop → retries undercounted and retried 429/403 never hit `github_api_rate_limited_total`, contradicting the spec's "counted per attempt" failure mode. Fix by placing the recorder *inside* `retryTransportFor` as its base. |
+| **B6** | Changelog step anchors on `## v0.8.7` (top is `## v0.10.0`) and would create a duplicate `## Unreleased` (one already exists). |
+
+The agent supplied exact find/replace text for all six, including refactoring `retryTransportFor(apiBase)` → `retryTransportFor(apiBase, base http.RoundTripper)`.
+
+### Majors
+- **M1** — Host-absolute doc paths `/home/node/.claude/...` with no declared mount → use doc names instead.
+- **M2** — Disallowed inbox frontmatter field `branch` → delete it (dark-factory assigns the branch on approve).
+- **M3** — Wrong call-site counts: `github_test.go` has **9** (not 5), `steps_gh_token_test.go` has **7** (not 6).
+- **M4** — New `CLUSTER` env var not added to the README "Env Vars" table.
+- **M5** — No retry-path integration test (429→200 asserting per-attempt counts); `newGitHubAPIRecorder` and the nil branches untested.
+
+### Minors
+m1 objective is implementation-level; m2 integration-test framework unspecified; m3 missing metrics/testing guide refs; m4 inlined ~30-line `RoundTripper`; m5 no coverage expectation.
+
+### What's good
+All required XML sections present, plain-language summary, spec-copied constraints including "Do NOT commit", `make precommit` verification, correct identification of the two REST call sites, and a token-safe `credentialLabel`.
+
+---
+
+## Pre-approve gate status: **none declared**
+
+- **No project `CLAUDE.md`** exists at the repo root (only `agent/.claude/CLAUDE.md`, which is a headless-agent guardrail template, not project instructions). No "Release Checklist" or "before `dark-factory prompt approve`" instruction anywhere in the repo.
+- `docs/dod.md` is the **post-execution** validation prompt (`validationPrompt` in `.dark-factory.yaml`), not a pre-approve checklist.
+- `autoRelease: false`, so approval does **not** auto-ship — there is a later checkpoint. The autoRelease risk described in the command does not apply here.
+
+**Bottom line:** gate is *none declared*, but the audit itself is blocking. Fix B1–B6 and re-run `make precommit` before approving; M1–M5 are quick follow-ups. Note the shared worktree is mid-run on sibling prompt 1 (it has created `pkg/githubapimetrics.go`, `pkg/export_test.go` accessors, and an `## Unreleased` section) — the prompt's references to those symbols resolve, but that's what makes B6 (duplicate `## Unreleased`) live now. | duration: 431841ms | cost: $2.3825 | tokens: 415 in / 3596 out

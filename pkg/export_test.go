@@ -10,6 +10,7 @@ import (
 
 	agentlib "github.com/bborbe/agent"
 	claudelib "github.com/bborbe/agent/claude"
+	"github.com/prometheus/client_golang/prometheus"
 
 	"github.com/bborbe/github-dark-factory-agent/pkg/git"
 )
@@ -105,4 +106,24 @@ func ResolveLifecycleTimeoutFromEnv(fallback time.Duration) time.Duration {
 // tests.
 func ResolveLifecycleTimeout(md *agentlib.Markdown) time.Duration {
 	return resolveLifecycleTimeout(md)
+}
+
+// GitHubAPICallsTotalForTest exposes the calls counter vec so tests can read a
+// specific series value with testutil.ToFloat64.
+func GitHubAPICallsTotalForTest(rec GitHubAPIRecorder) *prometheus.CounterVec {
+	r, ok := rec.(*githubAPIRecorder)
+	if !ok {
+		panic("GitHubAPICallsTotalForTest: recorder is not a *githubAPIRecorder")
+	}
+	return r.callsTotal
+}
+
+// GitHubAPIRateLimitedTotalForTest exposes the rate-limited counter vec so
+// tests can read a specific series value with testutil.ToFloat64.
+func GitHubAPIRateLimitedTotalForTest(rec GitHubAPIRecorder) *prometheus.CounterVec {
+	r, ok := rec.(*githubAPIRecorder)
+	if !ok {
+		panic("GitHubAPIRateLimitedTotalForTest: recorder is not a *githubAPIRecorder")
+	}
+	return r.rateLimitedTotal
 }

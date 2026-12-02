@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- feat: add `pkg/githubapimetrics.go` with a `GitHubAPIRecorder` that counts GitHub API calls and rate-limit responses, registering both counters on a caller-supplied `prometheus.Registerer` so they travel with the registry the process already pushes; every bucket/outcome series is pre-initialised to zero, the bucket is derived from the request path (never a response header), redirect hops to non-GitHub hosts are not counted, and the `credential` label is the App id or the literal `pat`, never a token
+
 ## v0.10.0
 
 - feat: read the GitHub REST API base from `GITHUB_API_BASE_URL` (default `https://api.github.com`) in both the REST client and the GH-token preflight, so a controlled rate-limit probe can point the agent at a stub that keeps the `api.github.com` hostname — the hostname `RetryHosts` matches — while carrying plain HTTP to it; unset, behaviour is unchanged

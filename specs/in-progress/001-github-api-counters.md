@@ -1,6 +1,8 @@
 ---
-status: approved
+status: prompted
 approved: "2026-12-02T14:06:46Z"
+generating: "2026-12-02T14:09:56Z"
+prompted: "2026-12-02T14:26:02Z"
 branch: dark-factory/github-api-counters
 ---
 
