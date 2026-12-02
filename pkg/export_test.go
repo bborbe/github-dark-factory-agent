@@ -89,6 +89,12 @@ func NewGitHubClientWithBaseURL(token, baseURL string) GitHubClient {
 	return newGitHubClient(token, baseURL)
 }
 
+// APIBaseFromEnv exposes the GITHUB_API_BASE_URL seam for tests.
+func APIBaseFromEnv() string { return apiBaseFromEnv() }
+
+// RateLimitURLFromEnv exposes the token-check URL derivation for tests.
+func RateLimitURLFromEnv() string { return rateLimitURLFromEnv() }
+
 // ResolveLifecycleTimeoutFromEnv exposes the LIFECYCLE_TIMEOUT env parser for
 // tests.
 func ResolveLifecycleTimeoutFromEnv(fallback time.Duration) time.Duration {

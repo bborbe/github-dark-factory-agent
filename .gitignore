@@ -5,3 +5,7 @@
 /run-task
 /cmd/run-task/run-task
 /vendor
+
+# dark-factory runtime logs — build artifacts, never committed
+prompts/log/
+.dark-factory.lock
