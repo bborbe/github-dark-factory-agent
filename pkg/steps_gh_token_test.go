@@ -32,7 +32,7 @@ var _ = Describe("GHTokenCheckStep", func() {
 	}
 
 	It("needs_input when the token is empty", func() {
-		step := pkg.NewGHTokenCheckStepWithURL("", "http://unused")
+		step := pkg.NewGHTokenCheckStepWithURL("", "http://unused", nil)
 		result, err := step.Run(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(result.Status).To(Equal(agentlib.AgentStatusNeedsInput))
@@ -40,7 +40,7 @@ var _ = Describe("GHTokenCheckStep", func() {
 
 	It("done + continue on a healthy token", func() {
 		srv := serve(http.StatusOK, `{"resources":{"core":{"limit":5000,"remaining":5000}}}`)
-		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL)
+		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL, nil)
 		result, err := step.Run(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(result.Status).To(Equal(agentlib.AgentStatusDone))
@@ -49,7 +49,7 @@ var _ = Describe("GHTokenCheckStep", func() {
 
 	It("needs_input on HTTP 401", func() {
 		srv := serve(http.StatusUnauthorized, `{}`)
-		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL)
+		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL, nil)
 		result, err := step.Run(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(result.Status).To(Equal(agentlib.AgentStatusNeedsInput))
@@ -57,7 +57,7 @@ var _ = Describe("GHTokenCheckStep", func() {
 
 	It("needs_input when the token degrades to anonymous", func() {
 		srv := serve(http.StatusOK, `{"resources":{"core":{"limit":60,"remaining":60}}}`)
-		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL)
+		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL, nil)
 		result, err := step.Run(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(result.Status).To(Equal(agentlib.AgentStatusNeedsInput))
@@ -65,7 +65,7 @@ var _ = Describe("GHTokenCheckStep", func() {
 
 	It("failed when the quota is nearly exhausted", func() {
 		srv := serve(http.StatusOK, `{"resources":{"core":{"limit":5000,"remaining":5}}}`)
-		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL)
+		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL, nil)
 		result, err := step.Run(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(result.Status).To(Equal(agentlib.AgentStatusFailed))
@@ -73,7 +73,7 @@ var _ = Describe("GHTokenCheckStep", func() {
 
 	It("failed on a non-200 rate_limit response", func() {
 		srv := serve(http.StatusInternalServerError, `boom`)
-		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL)
+		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL, nil)
 		result, err := step.Run(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(result.Status).To(Equal(agentlib.AgentStatusFailed))
@@ -91,7 +91,7 @@ var _ = Describe("GHTokenCheckStep", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL)
+		step := pkg.NewGHTokenCheckStepWithURL("tok", srv.URL, nil)
 		result, err := step.Run(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(result.Status).To(Equal(agentlib.AgentStatusDone))

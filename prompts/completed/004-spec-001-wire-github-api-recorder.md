@@ -1,8 +1,13 @@
 ---
-status: approved
+status: completed
 spec: [001-github-api-counters]
+summary: Routed the planning-phase GitHub REST client and the /rate_limit preflight through the shared recorder bound to the pushed registry, populated service/credential/cluster labels from config, updated factory/CLI call sites, and added unit/integration tests plus a changelog entry.
+execution_id: be2ba183-72a3-4671-99d8-7095d351576c-exec-004-spec-001-wire-github-api-recorder
+dark-factory-version: dev
 created: "2026-12-02T15:30:00Z"
 queued: "2026-12-02T14:39:11Z"
+started: "2026-12-02T14:42:16Z"
+completed: "2026-12-02T14:46:19Z"
 branch: dark-factory/github-api-counters
 ---
 

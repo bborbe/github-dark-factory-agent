@@ -179,3 +179,32 @@ func IsGitHubRateLimited(resp *http.Response) bool {
 		return false
 	}
 }
+
+// gitHubAPITransport records one GitHub API round trip per request. It wraps
+// the client's existing transport so redirects and the client's own semantics
+// are preserved. A nil recorder is a no-op.
+type gitHubAPITransport struct {
+	inner    http.RoundTripper
+	recorder GitHubAPIRecorder
+}
+
+func (t *gitHubAPITransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	resp, err := t.inner.RoundTrip(req)
+	if t.recorder != nil {
+		t.recorder.Record(req, resp, err)
+	}
+	return resp, err
+}
+
+// newGitHubAPITransport returns inner wrapped with recorder. When recorder is
+// nil it returns inner unchanged, so local-CLI paths that do not push metrics
+// pass nil. When inner is nil it falls back to http.DefaultTransport.
+func newGitHubAPITransport(inner http.RoundTripper, recorder GitHubAPIRecorder) http.RoundTripper {
+	if recorder == nil {
+		return inner
+	}
+	if inner == nil {
+		inner = http.DefaultTransport
+	}
+	return &gitHubAPITransport{inner: inner, recorder: recorder}
+}

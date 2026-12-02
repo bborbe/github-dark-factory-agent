@@ -60,20 +60,25 @@ type ghTokenCheckStep struct {
 // NewGHTokenCheckStep constructs the preflight step. ghToken is the resolved
 // token from env (passed by main → factory). Empty means the step fails fast
 // on the first run.
-func NewGHTokenCheckStep(ghToken string) agentlib.Step {
-	return newGHTokenCheckStep(ghToken, rateLimitURLFromEnv())
+func NewGHTokenCheckStep(ghToken string, recorder GitHubAPIRecorder) agentlib.Step {
+	return newGHTokenCheckStep(ghToken, rateLimitURLFromEnv(), recorder)
 }
 
 // newGHTokenCheckStep is the concrete constructor — exposed for tests
 // (export_test.go) so they can inject a custom URL pointing at httptest.
-func newGHTokenCheckStep(ghToken, httpURL string) *ghTokenCheckStep {
+func newGHTokenCheckStep(
+	ghToken, httpURL string,
+	recorder GitHubAPIRecorder,
+) *ghTokenCheckStep {
+	client := &http.Client{
+		Timeout:   10 * time.Second,
+		Transport: retryTransportFor(httpURL),
+	}
+	client.Transport = newGitHubAPITransport(client.Transport, recorder)
 	return &ghTokenCheckStep{
 		token:   ghToken,
 		httpURL: httpURL,
-		client: &http.Client{
-			Timeout:   10 * time.Second,
-			Transport: retryTransportFor(httpURL),
-		},
+		client:  client,
 	}
 }
 

@@ -30,6 +30,6 @@ var _ = Describe("stub steps", func() {
 		Expect(pkg.NewAIReviewStep(nil, nil, nil).Name()).To(Equal("df-ai-review"))
 		Expect(pkg.NewPlanningStep(nil, nil).Name()).To(Equal("df-planning"))
 		Expect(pkg.NewClaudeAuthStep(nil).Name()).To(Equal("verify-claude-auth"))
-		Expect(pkg.NewGHTokenCheckStep("").Name()).To(Equal("verify-gh-token"))
+		Expect(pkg.NewGHTokenCheckStep("", nil).Name()).To(Equal("verify-gh-token"))
 	})
 })

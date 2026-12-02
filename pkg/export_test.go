@@ -80,14 +80,20 @@ func NewExecClaudeProber(name string, args ...string) ClaudeProber {
 
 // NewGHTokenCheckStepWithURL exposes the concrete gh-token step constructor so
 // tests can point the probe at an httptest server.
-func NewGHTokenCheckStepWithURL(token, httpURL string) agentlib.Step {
-	return newGHTokenCheckStep(token, httpURL)
+func NewGHTokenCheckStepWithURL(
+	token, httpURL string,
+	recorder GitHubAPIRecorder,
+) agentlib.Step {
+	return newGHTokenCheckStep(token, httpURL, recorder)
 }
 
 // NewGitHubClientWithBaseURL exposes the concrete GitHub client constructor so
 // tests can point it at an httptest server.
-func NewGitHubClientWithBaseURL(token, baseURL string) GitHubClient {
-	return newGitHubClient(token, baseURL)
+func NewGitHubClientWithBaseURL(
+	token, baseURL string,
+	recorder GitHubAPIRecorder,
+) GitHubClient {
+	return newGitHubClient(token, baseURL, recorder)
 }
 
 // APIBaseFromEnv exposes the GITHUB_API_BASE_URL seam for tests.

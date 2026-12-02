@@ -66,8 +66,8 @@ func CreateRepoManager(reposPath, workPath, ghToken string) git.RepoManager {
 }
 
 // CreateGitHubClient wires the GitHub REST client used by the planning phase.
-func CreateGitHubClient(ghToken string) dfpkg.GitHubClient {
-	return dfpkg.NewGitHubClient(ghToken)
+func CreateGitHubClient(ghToken string, recorder dfpkg.GitHubAPIRecorder) dfpkg.GitHubClient {
+	return dfpkg.NewGitHubClient(ghToken, recorder)
 }
 
 // CreateClaudeProber wires the claude-auth preflight prober.
@@ -123,6 +123,7 @@ func CreateAgent(
 	agentDir claudelib.AgentDir,
 	model claudelib.ClaudeModel,
 	ghToken string,
+	recorder dfpkg.GitHubAPIRecorder,
 	env map[string]string,
 	repoManager git.RepoManager,
 	githubClient dfpkg.GitHubClient,
@@ -130,7 +131,7 @@ func CreateAgent(
 	refreshToken func(ctx context.Context) (string, error),
 ) *agentlib.Agent {
 	claudeAuth := dfpkg.NewClaudeAuthStep(claudeProber)
-	ghTokenCheck := dfpkg.NewGHTokenCheckStep(ghToken)
+	ghTokenCheck := dfpkg.NewGHTokenCheckStep(ghToken, recorder)
 	planning := dfpkg.NewPlanningStep(repoManager, githubClient)
 	execution := dfpkg.NewExecutionStep(
 		repoManager, dfpkg.NewExecutionRunner(), model, refreshToken,
@@ -155,6 +156,7 @@ func CreateAgentProvider(
 	agentDir claudelib.AgentDir,
 	model claudelib.ClaudeModel,
 	ghToken string,
+	recorder dfpkg.GitHubAPIRecorder,
 	env map[string]string,
 	repoManager git.RepoManager,
 	githubClient dfpkg.GitHubClient,
@@ -166,6 +168,7 @@ func CreateAgentProvider(
 		agentDir,
 		model,
 		ghToken,
+		recorder,
 		env,
 		repoManager,
 		githubClient,
