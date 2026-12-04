@@ -106,3 +106,8 @@ func ResolveLifecycleTimeoutFromEnv(fallback time.Duration) time.Duration {
 func ResolveLifecycleTimeout(md *agentlib.Markdown) time.Duration {
 	return resolveLifecycleTimeout(md)
 }
+
+// StampTaskIntoSpecFile exposes the spec frontmatter stamper for tests.
+func StampTaskIntoSpecFile(path, id string) error {
+	return stampTaskIntoSpecFile(path, id)
+}
