@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- feat: stamp the dispatching task's `task_identifier` into each matched spec's frontmatter before running the dark-factory lifecycle, so dark-factory's generator inherits it onto every generated prompt and the resulting PR body carries `Task: <uuid>` for the `task-link` check. The insert is a line-level edit that preserves every existing frontmatter key and is idempotent; a missing spec file or an empty id is a no-op.
+
 ## v0.10.0
 
 - feat: read the GitHub REST API base from `GITHUB_API_BASE_URL` (default `https://api.github.com`) in both the REST client and the GH-token preflight, so a controlled rate-limit probe can point the agent at a stub that keeps the `api.github.com` hostname — the hostname `RetryHosts` matches — while carrying plain HTTP to it; unset, behaviour is unchanged
