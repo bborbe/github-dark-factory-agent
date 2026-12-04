@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v0.12.0
 
 - feat: pass `--set specScope=<matched spec ids>` to `dark-factory daemon`, so a run only generates/executes the specs its task matched. Before this the daemon swept **every** approved spec in the repo, so a run for one spec could generate and open a PR for another — `bborbe/vault-cli#421`: a run for spec 072 opened spec 071's PR with no `Task:` line, because the agent only stamps its own matched spec.
 
