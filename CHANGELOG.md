@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- feat: pass `--set specScope=<matched spec ids>` to `dark-factory daemon`, so a run only generates/executes the specs its task matched. Before this the daemon swept **every** approved spec in the repo, so a run for one spec could generate and open a PR for another — `bborbe/vault-cli#421`: a run for spec 072 opened spec 071's PR with no `Task:` line, because the agent only stamps its own matched spec.
+
 ## v0.11.1
 
 - chore: bump the baked `DARK_FACTORY_VERSION` v0.199.7 → v0.200.0 (CLI + plugin from one pinned clone). v0.200.0 makes dark-factory emit a `Task: <uuid>` line in every PR body it opens (from spec/prompt `task` frontmatter, inherited spec→prompt), so the `task-link` check can bind a dark-factory PR to its owning task instead of leaking unbound rows. Pairs with the agent-side spec stamp (v0.11.0).
