@@ -304,6 +304,22 @@ var _ = Describe("ExecutionStep", func() {
 		)
 	})
 
+	Describe("spec scope", func() {
+		It(
+			"scopes the daemon to the matched spec ids so it does not process other approved specs",
+			func() {
+				fakeRunner.RunLifecycleReturns(&pkg.LifecycleResult{
+					PromptsExecuted: 1,
+					SpecStatuses:    map[string]string{"001-hello": "verifying"},
+				}, nil)
+				run(execTask())
+				Expect(fakeRunner.RunLifecycleCallCount()).To(Equal(1))
+				_, _, _, flags := fakeRunner.RunLifecycleArgsForCall(0)
+				Expect(flags).To(ContainElement(HavePrefix("specScope=")))
+			},
+		)
+	})
+
 	Describe("spec auto-completed by workflow:direct", func() {
 		It("skips spec complete but still pushes and writes ## Result", func() {
 			fakeRunner.RunLifecycleReturns(&pkg.LifecycleResult{

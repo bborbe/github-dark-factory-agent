@@ -283,10 +283,17 @@ func (s *executionStep) startTokenFileRefresher(ctx context.Context) func() {
 // `model:` silently falls back to Claude (a ToU violation, and the source of the
 // wrong-byte-count prompt that failed the PR #40 marker run). An empty model
 // leaves the flag off, preserving prior behavior for tests and local runs.
-func (s *executionStep) daemonFlags() []string {
+func (s *executionStep) daemonFlags(specIDs []string) []string {
 	flags := append([]string{}, executionFlags...)
 	if m := strings.TrimSpace(s.model.String()); m != "" {
 		flags = append(flags, "--set", "model="+m)
+	}
+	// Scope the daemon to the specs this task matched, so one run does not
+	// generate/execute (and open PRs for) unrelated approved specs that share the
+	// repo. Each PR the daemon opens then belongs to a spec this run stamped with
+	// the task id, so it carries a `Task:` line.
+	if len(specIDs) > 0 {
+		flags = append(flags, "--set", "specScope="+strings.Join(specIDs, ","))
 	}
 	return flags
 }
@@ -419,7 +426,7 @@ func (s *executionStep) runLifecycle(
 	// goroutine, and keeping it alive through the push is harmless.
 	stopTokenRefresh := s.startTokenFileRefresher(ctx)
 	defer stopTokenRefresh()
-	result, err := runner.RunLifecycle(ctx, worktree, specIDs, s.daemonFlags())
+	result, err := runner.RunLifecycle(ctx, worktree, specIDs, s.daemonFlags(specIDs))
 	if err != nil {
 		// A dark-factory / DoD / audit failure (spec-078 fail-closed). Escalate;
 		// NO auto-fix loop, NO assignee mutation.
