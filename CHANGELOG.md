@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- chore: bump the baked `DARK_FACTORY_VERSION` v0.201.0 → v0.201.1. v0.201.1 carries the second of the two setup/sync defects that made a `bborbe/vault-ui` run die with `pod_crash_no_stdout`: the branch workflow fast-forwards the local branch to `origin/<branch>` before committing its spec bookkeeping and again after switching onto an existing branch, so a stale local branch can no longer diverge from the remote tip and have its push rejected `! [rejected] … (non-fast-forward)`. Pairs with v0.13.0's v0.201.0, which carried the stash-pop conflict fix.
+
 ## v0.13.0
 
 - chore: bump the baked `DARK_FACTORY_VERSION` v0.200.0 → v0.201.0. v0.201.0 adds the `specScope` config (`--set specScope=<id>,<id>`) that limits the daemon's spec-watcher to the specs an agent run matched, so a run never generates/opens a PR for an unrelated approved spec — the `bborbe/vault-cli#421` leak. Pairs with the agent-side `--set specScope=` shipped in v0.12.0.
