@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v0.14.0
 
 - feat: add `pkg/githubapimetrics.go` with a `GitHubAPIRecorder` that counts GitHub API calls and rate-limit responses, registering both counters on a caller-supplied `prometheus.Registerer` so they travel with the registry the process already pushes; every bucket/outcome series is pre-initialised to zero, the bucket is derived from the request path (never a response header), redirect hops to non-GitHub hosts are not counted, and the `credential` label is the App id or the literal `pat`, never a token
 - feat: route both GitHub REST clients — the planning-phase `NewGitHubClient` and the `/rate_limit` preflight `NewGHTokenCheckStep` — through the shared recorder, bound to the registry pushed at exit, so a real dispatch emits `github_api_calls_total` and `github_api_rate_limited_total` attributed to this service; `service`, `credential`, and `cluster` labels come from configuration (`CLUSTER` env, default `nuke`), and local `cmd/run-task` runs pass a nil recorder and keep working without pushing metrics
