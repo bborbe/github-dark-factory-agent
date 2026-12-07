@@ -18,6 +18,7 @@ package main
 import (
 	"context"
 	"os"
+	"strconv"
 	"time"
 
 	agentlib "github.com/bborbe/agent"
@@ -37,6 +38,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/push"
 
+	dfpkg "github.com/bborbe/github-dark-factory-agent/pkg"
 	"github.com/bborbe/github-dark-factory-agent/pkg/factory"
 	"github.com/bborbe/github-dark-factory-agent/pkg/githubauth"
 )
@@ -122,24 +124,20 @@ type application struct {
 	KafkaBrokers libkafka.Brokers        `required:"false" arg:"kafka-brokers" env:"KAFKA_BROKERS" usage:"Comma separated list of Kafka brokers"`
 	TaskID       agentlib.TaskIdentifier `required:"false" arg:"task-id"       env:"TASK_ID"       usage:"Agent task identifier for publishing results back to task controller"`
 
-	PushgatewayURL string `required:"false" arg:"pushgateway-url" env:"PUSHGATEWAY_URL" usage:"Prometheus PushGateway URL"          default:"http://pushgateway:9090"`
-	TaskType       string `required:"false" arg:"task-type"       env:"TASK_TYPE"       usage:"Task type label for metric grouping" default:"unknown"`
+	PushgatewayURL string `required:"false" arg:"pushgateway-url" env:"PUSHGATEWAY_URL" usage:"Prometheus PushGateway URL"                                         default:"http://pushgateway:9090"`
+	TaskType       string `required:"false" arg:"task-type"       env:"TASK_TYPE"       usage:"Task type label for metric grouping"                                default:"unknown"`
+	Cluster        string `required:"false" arg:"cluster"         env:"CLUSTER"         usage:"Cluster name stamped as the cluster label on github_api_* counters" default:"nuke"`
 }
 
 func (a *application) Run(ctx context.Context, _ libsentry.Client) error {
 	registry := prometheus.NewRegistry()
 	jobMetrics := libmetrics.NewJobMetrics(registry, libtime.NewCurrentDateTime())
+	githubAPIRecorder := a.newGitHubAPIRecorder(registry)
 	pusher := push.New(a.PushgatewayURL, libmetrics.BuildJobMetricsName(agentName)).
 		Grouping("agent", agentName).
 		Grouping("task_type", a.TaskType).
 		Collector(registry)
-	defer func() {
-		if err := pusher.PushContext(ctx); err != nil {
-			glog.Warningf("prometheus push failed: %v", err)
-			return
-		}
-		glog.V(2).Infof("prometheus push completed")
-	}()
+	defer pushMetrics(ctx, pusher)
 	start := libtime.NewCurrentDateTime().Now().Time()
 
 	glog.V(2).Infof("github-dark-factory-agent started phase=%s", a.Phase)
@@ -180,13 +178,14 @@ func (a *application) Run(ctx context.Context, _ libsentry.Client) error {
 	claudeEnv := a.buildClaudeEnv(resolvedToken)
 
 	repoManager := factory.CreateRepoManager(a.ReposPath, a.WorkPath, resolvedToken)
-	githubClient := factory.CreateGitHubClient(resolvedToken)
+	githubClient := factory.CreateGitHubClient(resolvedToken, githubAPIRecorder)
 	claudeProber := factory.CreateClaudeProber(a.ClaudeConfigDir)
 	provider := factory.CreateAgentProvider(
 		a.ClaudeConfigDir,
 		a.AgentDir,
 		a.AnthropicModel,
 		resolvedToken,
+		githubAPIRecorder,
 		claudeEnv,
 		repoManager,
 		githubClient,
@@ -212,6 +211,16 @@ func (a *application) Run(ctx context.Context, _ libsentry.Client) error {
 	jobMetrics.RecordRun(result.Status)
 	jobMetrics.RecordDuration(time.Since(start))
 	return finishRun(ctx, result, a.Phase)
+}
+
+// pushMetrics pushes the collected metrics at process exit. A push failure is
+// logged, not returned: Run has already produced its result by then.
+func pushMetrics(ctx context.Context, pusher *push.Pusher) {
+	if err := pusher.PushContext(ctx); err != nil {
+		glog.Warningf("prometheus push failed: %v", err)
+		return
+	}
+	glog.V(2).Infof("prometheus push completed")
 }
 
 // finishRun publishes the agent's result and then decides the Job's exit code.
@@ -326,9 +335,7 @@ func (a *application) prepareAuth(ctx context.Context) (string, error) {
 // argument/v2 panics when reflecting over unexported struct fields at startup.
 func (a *application) resolveAuth(ctx context.Context) (string, error) {
 	hasPEMFile := a.PEMKeyFile != ""
-	hasPEMContent := a.PEMKey != ""
-	useGitHubApp := a.AppID != 0 && a.InstallationID != 0 && (hasPEMFile || hasPEMContent)
-	if useGitHubApp {
+	if a.useGitHubApp() {
 		appCfg := githubapp.Config{AppID: a.AppID, InstallationID: a.InstallationID}
 		if hasPEMFile {
 			appCfg.PEMPath = a.PEMKeyFile
@@ -358,4 +365,33 @@ func (a *application) resolveAuth(ctx context.Context) (string, error) {
 		ctx,
 		"github-dark-factory-agent auth: no credentials configured — set GitHub App creds (APP_ID, INSTALLATION_ID, PEM_KEY_FILE or PEM_KEY) or GH_TOKEN",
 	)
+}
+
+// useGitHubApp reports whether App auth is fully configured: an App id, an
+// installation id, and a PEM (file or inline).
+func (a *application) useGitHubApp() bool {
+	return a.AppID != 0 && a.InstallationID != 0 && (a.PEMKeyFile != "" || a.PEMKey != "")
+}
+
+// credentialLabel is the value stamped as the github_api_* credential label:
+// the App id when App auth is in use, otherwise the literal "pat". A raw token
+// is never used as a label.
+func (a *application) credentialLabel() string {
+	if a.useGitHubApp() {
+		return strconv.FormatInt(a.AppID, 10)
+	}
+	return "pat"
+}
+
+// newGitHubAPIRecorder binds the GitHub API recorder to registry, stamping the
+// service, credential, and cluster labels this process runs under. The pusher
+// already collects registry, so the counters ride the existing push at exit.
+func (a *application) newGitHubAPIRecorder(
+	registry prometheus.Registerer,
+) dfpkg.GitHubAPIRecorder {
+	return dfpkg.NewGitHubAPIRecorder(registry, dfpkg.GitHubAPILabels{
+		Service:    agentName,
+		Credential: a.credentialLabel(),
+		Cluster:    a.Cluster,
+	})
 }

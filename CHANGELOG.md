@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- feat: add `pkg/githubapimetrics.go` with a `GitHubAPIRecorder` that counts GitHub API calls and rate-limit responses, registering both counters on a caller-supplied `prometheus.Registerer` so they travel with the registry the process already pushes; every bucket/outcome series is pre-initialised to zero, the bucket is derived from the request path (never a response header), redirect hops to non-GitHub hosts are not counted, and the `credential` label is the App id or the literal `pat`, never a token
+- feat: route both GitHub REST clients — the planning-phase `NewGitHubClient` and the `/rate_limit` preflight `NewGHTokenCheckStep` — through the shared recorder, bound to the registry pushed at exit, so a real dispatch emits `github_api_calls_total` and `github_api_rate_limited_total` attributed to this service; `service`, `credential`, and `cluster` labels come from configuration (`CLUSTER` env, default `nuke`), and local `cmd/run-task` runs pass a nil recorder and keep working without pushing metrics
+
 ## v0.13.1
 
 - chore: bump the baked `DARK_FACTORY_VERSION` v0.201.0 → v0.201.1. v0.201.1 carries the second of the two setup/sync defects that made a `bborbe/vault-ui` run die with `pod_crash_no_stdout`: the branch workflow fast-forwards the local branch to `origin/<branch>` before committing its spec bookkeeping and again after switching onto an existing branch, so a stale local branch can no longer diverge from the remote tip and have its push rejected `! [rejected] … (non-fast-forward)`. Pairs with v0.13.0's v0.201.0, which carried the stash-pop conflict fix.

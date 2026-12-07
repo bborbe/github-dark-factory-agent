@@ -105,7 +105,7 @@ func (a *application) Run(ctx context.Context, _ libsentry.Client) error {
 
 	deliverer := factory.CreateFileResultDeliverer(a.TaskFilePath)
 	repoManager := factory.CreateRepoManager(reposPath, workPath, ghToken)
-	githubClient := factory.CreateGitHubClient(ghToken)
+	githubClient := factory.CreateGitHubClient(ghToken, nil)
 	claudeProber := factory.CreateClaudeProber(a.ClaudeConfigDir)
 
 	agent := factory.CreateAgent(
@@ -113,6 +113,7 @@ func (a *application) Run(ctx context.Context, _ libsentry.Client) error {
 		a.AgentDir,
 		a.AnthropicModel,
 		ghToken,
+		nil,
 		claudeEnv,
 		repoManager,
 		githubClient,

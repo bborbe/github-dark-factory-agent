@@ -58,18 +58,20 @@ type GitHubClient interface {
 // NewGitHubClient constructs a GitHubClient backed by the public GitHub REST
 // API. token authenticates the requests; empty means anonymous (fine for
 // public repos and for tests that stub the transport).
-func NewGitHubClient(token string) GitHubClient {
-	return newGitHubClient(token, apiBaseFromEnv())
+func NewGitHubClient(token string, recorder GitHubAPIRecorder) GitHubClient {
+	return newGitHubClient(token, apiBaseFromEnv(), recorder)
 }
 
-func newGitHubClient(token, baseURL string) *httpGitHubClient {
+func newGitHubClient(token, baseURL string, recorder GitHubAPIRecorder) *httpGitHubClient {
+	client := &http.Client{
+		Timeout:   15 * time.Second,
+		Transport: retryTransportFor(baseURL),
+	}
+	client.Transport = newGitHubAPITransport(client.Transport, recorder)
 	return &httpGitHubClient{
 		token:   token,
 		baseURL: baseURL,
-		client: &http.Client{
-			Timeout:   15 * time.Second,
-			Transport: retryTransportFor(baseURL),
-		},
+		client:  client,
 	}
 }
 

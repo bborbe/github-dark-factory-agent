@@ -136,6 +136,45 @@ func TestExitErrorForStatus(t *testing.T) {
 	}
 }
 
+// TestCredentialLabel guards the github_api_* credential label: it is the App id
+// when App auth is configured and the literal "pat" otherwise. A raw token must
+// never reach a label, so the GH_TOKEN-only case asserts "pat", not the token.
+func TestCredentialLabel(t *testing.T) {
+	cases := []struct {
+		name string
+		app  application
+		want string
+	}{
+		{
+			name: "App auth configured labels with the App id",
+			app: application{
+				AppID:          4309180,
+				InstallationID: 1,
+				PEMKey:         "pem",
+			},
+			want: "4309180",
+		},
+		{
+			name: "raw GH_TOKEN labels as pat, never the token",
+			app:  application{GhToken: "ghp_secret"},
+			want: "pat",
+		},
+		{
+			name: "no credentials labels as pat",
+			app:  application{},
+			want: "pat",
+		},
+	}
+
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if got := c.app.credentialLabel(); got != c.want {
+				t.Fatalf("credentialLabel() = %q, want %q", got, c.want)
+			}
+		})
+	}
+}
+
 // TestPrintRedactsAnthropicAuthToken guards the startup argument dump against
 // republishing the ANTHROPIC_AUTH_TOKEN value into the Job log.
 //

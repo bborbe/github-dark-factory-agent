@@ -10,6 +10,7 @@ import (
 
 	agentlib "github.com/bborbe/agent"
 	claudelib "github.com/bborbe/agent/claude"
+	"github.com/prometheus/client_golang/prometheus"
 
 	"github.com/bborbe/github-dark-factory-agent/pkg/git"
 )
@@ -79,14 +80,20 @@ func NewExecClaudeProber(name string, args ...string) ClaudeProber {
 
 // NewGHTokenCheckStepWithURL exposes the concrete gh-token step constructor so
 // tests can point the probe at an httptest server.
-func NewGHTokenCheckStepWithURL(token, httpURL string) agentlib.Step {
-	return newGHTokenCheckStep(token, httpURL)
+func NewGHTokenCheckStepWithURL(
+	token, httpURL string,
+	recorder GitHubAPIRecorder,
+) agentlib.Step {
+	return newGHTokenCheckStep(token, httpURL, recorder)
 }
 
 // NewGitHubClientWithBaseURL exposes the concrete GitHub client constructor so
 // tests can point it at an httptest server.
-func NewGitHubClientWithBaseURL(token, baseURL string) GitHubClient {
-	return newGitHubClient(token, baseURL)
+func NewGitHubClientWithBaseURL(
+	token, baseURL string,
+	recorder GitHubAPIRecorder,
+) GitHubClient {
+	return newGitHubClient(token, baseURL, recorder)
 }
 
 // APIBaseFromEnv exposes the GITHUB_API_BASE_URL seam for tests.
@@ -105,6 +112,26 @@ func ResolveLifecycleTimeoutFromEnv(fallback time.Duration) time.Duration {
 // tests.
 func ResolveLifecycleTimeout(md *agentlib.Markdown) time.Duration {
 	return resolveLifecycleTimeout(md)
+}
+
+// GitHubAPICallsTotalForTest exposes the calls counter vec so tests can read a
+// specific series value with testutil.ToFloat64.
+func GitHubAPICallsTotalForTest(rec GitHubAPIRecorder) *prometheus.CounterVec {
+	r, ok := rec.(*githubAPIRecorder)
+	if !ok {
+		panic("GitHubAPICallsTotalForTest: recorder is not a *githubAPIRecorder")
+	}
+	return r.callsTotal
+}
+
+// GitHubAPIRateLimitedTotalForTest exposes the rate-limited counter vec so
+// tests can read a specific series value with testutil.ToFloat64.
+func GitHubAPIRateLimitedTotalForTest(rec GitHubAPIRecorder) *prometheus.CounterVec {
+	r, ok := rec.(*githubAPIRecorder)
+	if !ok {
+		panic("GitHubAPIRateLimitedTotalForTest: recorder is not a *githubAPIRecorder")
+	}
+	return r.rateLimitedTotal
 }
 
 // StampTaskIntoSpecFile exposes the spec frontmatter stamper for tests.

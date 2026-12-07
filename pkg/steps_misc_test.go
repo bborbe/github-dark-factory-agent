@@ -26,7 +26,7 @@ var _ = Describe("step ShouldRun guards", func() {
 	})
 
 	It("gh-token ShouldRun returns true", func() {
-		ok, err := pkg.NewGHTokenCheckStep("").ShouldRun(ctx, nil)
+		ok, err := pkg.NewGHTokenCheckStep("", nil).ShouldRun(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(ok).To(BeTrue())
 	})
@@ -86,7 +86,7 @@ body
 
 var _ = Describe("constructors", func() {
 	It("NewGitHubClient returns a non-nil client", func() {
-		Expect(pkg.NewGitHubClient("")).NotTo(BeNil())
+		Expect(pkg.NewGitHubClient("", nil)).NotTo(BeNil())
 	})
 
 	It("NewClaudeProber returns a non-nil prober", func() {

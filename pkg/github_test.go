@@ -41,7 +41,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("captured", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("captured", srv.URL, nil)
 		_, err := client.GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		Expect(err).To(BeNil())
 	})
@@ -55,7 +55,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("", srv.URL, nil)
 		_, err := client.GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		Expect(err).To(BeNil())
 	})
@@ -68,7 +68,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL, nil)
 		info, err := client.GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		Expect(err).To(BeNil())
 		Expect(info.Draft).To(BeTrue())
@@ -83,7 +83,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL, nil)
 		files, err := client.ListPullRequestFiles(ctx, "bborbe", "sandbox", 7)
 		Expect(err).To(BeNil())
 		Expect(files).To(ConsistOf("specs/in-progress/foo.md", "README.md"))
@@ -96,7 +96,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL, nil)
 		_, err := client.GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		Expect(err).NotTo(BeNil())
 	})
@@ -113,7 +113,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL, nil)
 		info, err := client.GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		Expect(err).To(BeNil())
 		Expect(info.HeadSHA).To(Equal("abc123"))
@@ -129,7 +129,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL, nil)
 		start := time.Now()
 		_, err := client.GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		elapsed := time.Since(start)
@@ -153,7 +153,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL, nil)
 		start := time.Now()
 		_, err := client.GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		elapsed := time.Since(start)
@@ -173,7 +173,7 @@ var _ = Describe("GitHubClient", func() {
 		}))
 		DeferCleanup(srv.Close)
 
-		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL)
+		client := pkg.NewGitHubClientWithBaseURL("tok", srv.URL, nil)
 		_, err := client.GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		Expect(err).NotTo(BeNil())
 		Expect(err.Error()).To(ContainSubstring("HTTP 403"))
@@ -206,7 +206,7 @@ var _ = Describe("GITHUB_API_BASE_URL seam", func() {
 		DeferCleanup(srv.Close)
 		GinkgoT().Setenv("GITHUB_API_BASE_URL", srv.URL)
 
-		info, err := pkg.NewGitHubClient("").GetPullRequest(ctx, "bborbe", "sandbox", 7)
+		info, err := pkg.NewGitHubClient("", nil).GetPullRequest(ctx, "bborbe", "sandbox", 7)
 		Expect(err).To(BeNil())
 		Expect(info.HeadSHA).To(Equal("abc123"))
 	})
@@ -223,7 +223,7 @@ var _ = Describe("GITHUB_API_BASE_URL seam", func() {
 		DeferCleanup(srv.Close)
 		GinkgoT().Setenv("GITHUB_API_BASE_URL", srv.URL)
 
-		_, err := pkg.NewGHTokenCheckStep("tok").Run(ctx, nil)
+		_, err := pkg.NewGHTokenCheckStep("tok", nil).Run(ctx, nil)
 		Expect(err).To(BeNil())
 		Expect(atomic.LoadInt32(&hit)).To(Equal(int32(1)))
 	})
