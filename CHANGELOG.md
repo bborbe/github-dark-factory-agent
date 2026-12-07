@@ -10,6 +10,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat: add `pkg/githubapimetrics.go` with a `GitHubAPIRecorder` that counts GitHub API calls and rate-limit responses, registering both counters on a caller-supplied `prometheus.Registerer` so they travel with the registry the process already pushes; every bucket/outcome series is pre-initialised to zero, the bucket is derived from the request path (never a response header), redirect hops to non-GitHub hosts are not counted, and the `credential` label is the App id or the literal `pat`, never a token
 - feat: route both GitHub REST clients — the planning-phase `NewGitHubClient` and the `/rate_limit` preflight `NewGHTokenCheckStep` — through the shared recorder, bound to the registry pushed at exit, so a real dispatch emits `github_api_calls_total` and `github_api_rate_limited_total` attributed to this service; `service`, `credential`, and `cluster` labels come from configuration (`CLUSTER` env, default `nuke`), and local `cmd/run-task` runs pass a nil recorder and keep working without pushing metrics
 
+## v0.13.1
+
+- chore: bump the baked `DARK_FACTORY_VERSION` v0.201.0 → v0.201.1. v0.201.1 carries the second of the two setup/sync defects that made a `bborbe/vault-ui` run die with `pod_crash_no_stdout`: the branch workflow fast-forwards the local branch to `origin/<branch>` before committing its spec bookkeeping and again after switching onto an existing branch, so a stale local branch can no longer diverge from the remote tip and have its push rejected `! [rejected] … (non-fast-forward)`. Pairs with v0.13.0's v0.201.0, which carried the stash-pop conflict fix.
+
+## v0.13.0
+
+- chore: bump the baked `DARK_FACTORY_VERSION` v0.200.0 → v0.201.0. v0.201.0 adds the `specScope` config (`--set specScope=<id>,<id>`) that limits the daemon's spec-watcher to the specs an agent run matched, so a run never generates/opens a PR for an unrelated approved spec — the `bborbe/vault-cli#421` leak. Pairs with the agent-side `--set specScope=` shipped in v0.12.0.
+
+## v0.12.0
+
+- feat: pass `--set specScope=<matched spec ids>` to `dark-factory daemon`, so a run only generates/executes the specs its task matched. Before this the daemon swept **every** approved spec in the repo, so a run for one spec could generate and open a PR for another — `bborbe/vault-cli#421`: a run for spec 072 opened spec 071's PR with no `Task:` line, because the agent only stamps its own matched spec.
+
+## v0.11.1
+
+- chore: bump the baked `DARK_FACTORY_VERSION` v0.199.7 → v0.200.0 (CLI + plugin from one pinned clone). v0.200.0 makes dark-factory emit a `Task: <uuid>` line in every PR body it opens (from spec/prompt `task` frontmatter, inherited spec→prompt), so the `task-link` check can bind a dark-factory PR to its owning task instead of leaking unbound rows. Pairs with the agent-side spec stamp (v0.11.0).
+
+## v0.11.0
+
+- feat: stamp the dispatching task's `task_identifier` into each matched spec's frontmatter before running the dark-factory lifecycle, so dark-factory's generator inherits it onto every generated prompt and the resulting PR body carries `Task: <uuid>` for the `task-link` check. The insert is a line-level edit that preserves every existing frontmatter key and is idempotent; a missing spec file or an empty id is a no-op.
+
 ## v0.10.0
 
 - feat: read the GitHub REST API base from `GITHUB_API_BASE_URL` (default `https://api.github.com`) in both the REST client and the GH-token preflight, so a controlled rate-limit probe can point the agent at a stub that keeps the `api.github.com` hostname — the hostname `RetryHosts` matches — while carrying plain HTTP to it; unset, behaviour is unchanged

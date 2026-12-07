@@ -133,3 +133,8 @@ func GitHubAPIRateLimitedTotalForTest(rec GitHubAPIRecorder) *prometheus.Counter
 	}
 	return r.rateLimitedTotal
 }
+
+// StampTaskIntoSpecFile exposes the spec frontmatter stamper for tests.
+func StampTaskIntoSpecFile(path, id string) error {
+	return stampTaskIntoSpecFile(path, id)
+}

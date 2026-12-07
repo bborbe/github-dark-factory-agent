@@ -283,10 +283,17 @@ func (s *executionStep) startTokenFileRefresher(ctx context.Context) func() {
 // `model:` silently falls back to Claude (a ToU violation, and the source of the
 // wrong-byte-count prompt that failed the PR #40 marker run). An empty model
 // leaves the flag off, preserving prior behavior for tests and local runs.
-func (s *executionStep) daemonFlags() []string {
+func (s *executionStep) daemonFlags(specIDs []string) []string {
 	flags := append([]string{}, executionFlags...)
 	if m := strings.TrimSpace(s.model.String()); m != "" {
 		flags = append(flags, "--set", "model="+m)
+	}
+	// Scope the daemon to the specs this task matched, so one run does not
+	// generate/execute (and open PRs for) unrelated approved specs that share the
+	// repo. Each PR the daemon opens then belongs to a spec this run stamped with
+	// the task id, so it carries a `Task:` line.
+	if len(specIDs) > 0 {
+		flags = append(flags, "--set", "specScope="+strings.Join(specIDs, ","))
 	}
 	return flags
 }
@@ -399,6 +406,14 @@ func (s *executionStep) runLifecycle(
 		return failed("execution: ensure worktree: " + err.Error()), nil
 	}
 
+	// Stamp the dispatching task's identifier into each matched spec's frontmatter
+	// so dark-factory's generator inherits it onto every prompt and the resulting
+	// PR body carries `Task: <uuid>`. Without it the PR names the spec but not the
+	// task, and the task-link check has nothing to bind to.
+	if err := stampTaskIntoSpecs(ctx, worktree, plan.MatchedSpecs, p.taskID); err != nil {
+		return failed("execution: stamp task into specs: " + err.Error()), nil
+	}
+
 	specIDs := specIDsFromPaths(plan.MatchedSpecs)
 	runner := s.runner
 	// Per-task `lifecycle_timeout_minutes:` frontmatter override: build a
@@ -411,7 +426,7 @@ func (s *executionStep) runLifecycle(
 	// goroutine, and keeping it alive through the push is harmless.
 	stopTokenRefresh := s.startTokenFileRefresher(ctx)
 	defer stopTokenRefresh()
-	result, err := runner.RunLifecycle(ctx, worktree, specIDs, s.daemonFlags())
+	result, err := runner.RunLifecycle(ctx, worktree, specIDs, s.daemonFlags(specIDs))
 	if err != nil {
 		// A dark-factory / DoD / audit failure (spec-078 fail-closed). Escalate;
 		// NO auto-fix loop, NO assignee mutation.
@@ -605,4 +620,69 @@ func firstEmpty(fields map[string]string) string {
 		}
 	}
 	return ""
+}
+
+// stampTaskIntoSpecs writes `task: <taskID>` into each matched spec's frontmatter
+// when the key is absent, leaving a spec that already carries one untouched. It
+// is idempotent: a re-run of the execution phase re-reads the same spec and does
+// not duplicate the key.
+func stampTaskIntoSpecs(
+	ctx context.Context,
+	worktree string,
+	specPaths []string,
+	taskID string,
+) error {
+	id := strings.TrimSpace(taskID)
+	if id == "" {
+		// Run() already requires task_identifier; an empty id here is a
+		// test-only path. Skip rather than fail the lifecycle.
+		return nil
+	}
+	for _, rel := range specPaths {
+		if err := stampTaskIntoSpecFile(filepath.Join(worktree, rel), id); err != nil {
+			return errors.Wrapf(ctx, err, "stamp task into %s", rel)
+		}
+	}
+	return nil
+}
+
+// stampTaskIntoSpecFile inserts a `task: <id>` line at the top of a spec's YAML
+// frontmatter when the block does not already declare `task:`. The edit is a
+// line insert, not a YAML round-trip: it preserves every existing key verbatim,
+// so a spec written by any dark-factory version keeps its fields. A file with no
+// frontmatter is left unchanged.
+func stampTaskIntoSpecFile(path, id string) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			// The spec was matched at planning time; if it is gone now there is
+			// nothing to stamp. Never fail the lifecycle over a missing spec.
+			return nil
+		}
+		return errors.Wrapf(context.Background(), err, "read %s", path)
+	}
+	lines := strings.Split(string(data), "\n")
+	if len(lines) < 2 || strings.TrimSpace(lines[0]) != "---" {
+		return nil
+	}
+	closeIdx := -1
+	for i := 1; i < len(lines); i++ {
+		trimmed := strings.TrimSpace(lines[i])
+		if trimmed == "---" {
+			closeIdx = i
+			break
+		}
+		if strings.HasPrefix(trimmed, "task:") {
+			return nil
+		}
+	}
+	if closeIdx < 0 {
+		return nil
+	}
+	stamped := make([]string, 0, len(lines)+1)
+	stamped = append(stamped, lines[0], "task: "+id)
+	stamped = append(stamped, lines[1:]...)
+	// #nosec G703 -- path is a matched spec under the worktree, built by
+	// stampTaskIntoSpecs from a glob of specs/in-progress; not user input.
+	return os.WriteFile(path, []byte(strings.Join(stamped, "\n")), 0o600)
 }
