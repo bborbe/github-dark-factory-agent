@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v0.14.1
 
 - chore: update Go to 1.27.5 and github.com/bborbe/agent to v0.152.1, github.com/bborbe/argument/v2 to v2.13.16, github.com/bborbe/cqrs to v0.6.21, github.com/bborbe/errors to v1.7.4, github.com/bborbe/http to v1.29.1, github.com/bborbe/kafka to v1.30.7, github.com/bborbe/maintainer to v0.56.0, github.com/bborbe/sentry to v1.11.4, github.com/bborbe/service to v1.12.5, github.com/bborbe/time to v1.27.33, github.com/bborbe/vault-cli to v0.218.0, github.com/onsi/ginkgo/v2 to v2.38.0, github.com/onsi/gomega to v1.45.1
 
