@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- fix: bump `DARK_FACTORY_VERSION` to v0.201.9 so the agent carries the auto-approve fix for prompts generated on the branch workflow
+
 ## v0.14.2
 
 - docs: name the new code folder in README and docs
