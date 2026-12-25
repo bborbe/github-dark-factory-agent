@@ -31,7 +31,7 @@ import (
 	"github.com/bborbe/errors"
 	libsentry "github.com/bborbe/sentry"
 	"github.com/bborbe/service"
-	"github.com/bborbe/vault-cli/pkg/domain"
+	"github.com/bborbe/vault/pkg/domain"
 	"github.com/golang/glog"
 
 	"github.com/bborbe/github-dark-factory-agent/pkg/factory"

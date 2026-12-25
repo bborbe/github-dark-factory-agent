@@ -15,7 +15,7 @@ import (
 	agentlib "github.com/bborbe/agent"
 	claudelib "github.com/bborbe/agent/claude"
 	"github.com/bborbe/errors"
-	domain "github.com/bborbe/vault-cli/pkg/domain"
+	domain "github.com/bborbe/vault/pkg/domain"
 	"github.com/golang/glog"
 
 	"github.com/bborbe/github-dark-factory-agent/pkg/git"
