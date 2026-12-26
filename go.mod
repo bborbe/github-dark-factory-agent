@@ -3,7 +3,7 @@ module github.com/bborbe/github-dark-factory-agent
 go 1.27.5
 
 require (
-	github.com/bborbe/agent v0.152.1
+	github.com/bborbe/agent v0.159.1
 	github.com/bborbe/argument/v2 v2.13.16
 	github.com/bborbe/cqrs v0.6.21
 	github.com/bborbe/errors v1.7.4
@@ -13,10 +13,10 @@ require (
 	github.com/bborbe/sentry v1.11.4
 	github.com/bborbe/service v1.12.5
 	github.com/bborbe/time v1.27.33
-	github.com/bborbe/vault-cli v0.218.0
+	github.com/bborbe/vault v0.7.0
 	github.com/golang/glog v1.2.5
-	github.com/onsi/ginkgo/v2 v2.38.0
-	github.com/onsi/gomega v1.45.1
+	github.com/onsi/ginkgo/v2 v2.40.2
+	github.com/onsi/gomega v1.47.4
 	github.com/prometheus/client_golang v1.25.0
 )
 

@@ -18,7 +18,7 @@ import (
 	"github.com/bborbe/cqrs/base"
 	libkafka "github.com/bborbe/kafka"
 	libtime "github.com/bborbe/time"
-	domain "github.com/bborbe/vault-cli/pkg/domain"
+	domain "github.com/bborbe/vault/pkg/domain"
 
 	dfpkg "github.com/bborbe/github-dark-factory-agent/pkg"
 	"github.com/bborbe/github-dark-factory-agent/pkg/git"

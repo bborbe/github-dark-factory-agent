@@ -14,7 +14,7 @@ import (
 
 	agentlib "github.com/bborbe/agent"
 	"github.com/bborbe/argument/v2"
-	"github.com/bborbe/vault-cli/pkg/domain"
+	"github.com/bborbe/vault/pkg/domain"
 )
 
 // TestWorkdirPathsCarryNoCompiledInDefault guards the defect this change fixes:
