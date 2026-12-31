@@ -137,7 +137,7 @@ func (a *application) Run(ctx context.Context, _ libsentry.Client) error {
 		Grouping("agent", agentName).
 		Grouping("task_type", a.TaskType).
 		Collector(registry)
-	defer pushMetrics(ctx, pusher)
+	defer a.pushMetrics(ctx, pusher, githubAPIRecorder)
 	start := libtime.NewCurrentDateTime().Now().Time()
 
 	glog.V(2).Infof("github-dark-factory-agent started phase=%s", a.Phase)
@@ -215,12 +215,37 @@ func (a *application) Run(ctx context.Context, _ libsentry.Client) error {
 
 // pushMetrics pushes the collected metrics at process exit. A push failure is
 // logged, not returned: Run has already produced its result by then.
-func pushMetrics(ctx context.Context, pusher *push.Pusher) {
+//
+// The pushgateway replaces the group's series on every push, so the previous
+// group's counter values are read back and added to this run's counters first:
+// the pushed value is then cumulative across runs and increase() counts each
+// run instead of reading a flat series. A failed read-back is logged and the
+// run still pushes its own values.
+func (a *application) pushMetrics(
+	ctx context.Context,
+	pusher *push.Pusher,
+	recorder dfpkg.GitHubAPIRecorder,
+) {
+	if err := dfpkg.AccumulatePreviousCounters(
+		ctx, nil, a.PushgatewayURL, a.pushGroupLabels(), recorder,
+	); err != nil {
+		glog.Warningf("accumulate previous github api counters failed: %v", err)
+	}
 	if err := pusher.PushContext(ctx); err != nil {
 		glog.Warningf("prometheus push failed: %v", err)
 		return
 	}
 	glog.V(2).Infof("prometheus push completed")
+}
+
+// pushGroupLabels returns the pushgateway grouping labels of this run's group,
+// used to read the previous run's counter values back before the push.
+func (a *application) pushGroupLabels() map[string]string {
+	return map[string]string{
+		"job":       libmetrics.BuildJobMetricsName(agentName),
+		"agent":     agentName,
+		"task_type": a.TaskType,
+	}
 }
 
 // finishRun publishes the agent's result and then decides the Job's exit code.

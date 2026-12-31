@@ -61,6 +61,12 @@ type GitHubAPIRecorder interface {
 	// Record counts the round trip of req. resp is nil and err non-nil on a
 	// transport error.
 	Record(req *http.Request, resp *http.Response, err error)
+	// AddCalls adds delta to the call counter for bucket/outcome. A run-once
+	// process uses it to carry the value a previous run already pushed, so the
+	// pushed series stays cumulative across runs.
+	AddCalls(bucket string, outcome string, delta float64)
+	// AddRateLimited adds delta to the rate-limited counter for bucket/class.
+	AddRateLimited(bucket string, class string, delta float64)
 }
 
 // NewGitHubAPIRecorder returns a recorder that registers both counters on reg
@@ -114,6 +120,18 @@ type githubAPIRecorder struct {
 	labels           GitHubAPILabels
 	callsTotal       *prometheus.CounterVec
 	rateLimitedTotal *prometheus.CounterVec
+}
+
+func (r *githubAPIRecorder) AddCalls(bucket string, outcome string, delta float64) {
+	r.callsTotal.WithLabelValues(
+		r.labels.Service, r.labels.Credential, bucket, outcome, r.labels.Cluster,
+	).Add(delta)
+}
+
+func (r *githubAPIRecorder) AddRateLimited(bucket string, class string, delta float64) {
+	r.rateLimitedTotal.WithLabelValues(
+		r.labels.Service, r.labels.Credential, bucket, class, r.labels.Cluster,
+	).Add(delta)
 }
 
 func (r *githubAPIRecorder) Record(req *http.Request, resp *http.Response, err error) {
