@@ -7,8 +7,10 @@ package pkg_test
 import (
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"regexp"
+	"strings"
 	"sync/atomic"
 
 	. "github.com/onsi/ginkgo/v2"
@@ -46,6 +48,13 @@ func newResponse(status int, headers map[string]string) *http.Response {
 		h.Set(key, value)
 	}
 	return &http.Response{StatusCode: status, Header: h}
+}
+
+// newResponseWithBody builds a response carrying headers and a readable body.
+func newResponseWithBody(status int, headers map[string]string, body string) *http.Response {
+	resp := newResponse(status, headers)
+	resp.Body = io.NopCloser(strings.NewReader(body))
+	return resp
 }
 
 // callsValue reads one github_api_calls_total series.
@@ -94,7 +103,7 @@ var _ = Describe("GitHubAPIRecorder", func() {
 
 		rateLimited, err := testutil.GatherAndCount(reg, "github_api_rate_limited_total")
 		Expect(err).To(Succeed())
-		Expect(rateLimited).To(Equal(3))
+		Expect(rateLimited).To(Equal(9))
 
 		for _, bucket := range []string{
 			pkg.GitHubAPIBucketCore,
@@ -104,9 +113,15 @@ var _ = Describe("GitHubAPIRecorder", func() {
 			for _, outcome := range []string{"success", "error"} {
 				Expect(callsValue(rec, labels, bucket, outcome)).To(Equal(0.0))
 			}
-			Expect(
-				rateLimitedValue(rec, labels, bucket, pkg.GitHubAPIClassUnclassified),
-			).To(Equal(0.0))
+			for _, class := range []string{
+				pkg.GitHubAPIClassPrimary,
+				pkg.GitHubAPIClassSecondary,
+				pkg.GitHubAPIClassUnclassified,
+			} {
+				Expect(
+					rateLimitedValue(rec, labels, bucket, class),
+				).To(Equal(0.0))
+			}
 		}
 	})
 
@@ -231,7 +246,7 @@ var _ = Describe("GitHubAPIRecorder", func() {
 			nil,
 		)
 		Expect(
-			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassUnclassified),
+			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassPrimary),
 		).To(Equal(1.0))
 	})
 
@@ -242,7 +257,66 @@ var _ = Describe("GitHubAPIRecorder", func() {
 			nil,
 		)
 		Expect(
+			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassSecondary),
+		).To(Equal(1.0))
+	})
+
+	It("labels a primary rate limit with class primary", func() {
+		rec.Record(
+			newRequest("https://api.github.com/repos/o/r"),
+			newResponseWithBody(
+				http.StatusTooManyRequests,
+				map[string]string{"X-RateLimit-Remaining": "0"},
+				`{"message":"API rate limit exceeded"}`,
+			),
+			nil,
+		)
+		Expect(
+			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassPrimary),
+		).To(Equal(1.0))
+		Expect(
+			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassSecondary),
+		).To(Equal(0.0))
+		Expect(
 			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassUnclassified),
+		).To(Equal(0.0))
+	})
+
+	It("labels a secondary rate limit with class secondary", func() {
+		rec.Record(
+			newRequest("https://api.github.com/repos/o/r"),
+			newResponseWithBody(
+				http.StatusTooManyRequests,
+				map[string]string{"Retry-After": "1"},
+				`{"message":"You have exceeded a secondary rate limit"}`,
+			),
+			nil,
+		)
+		Expect(
+			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassSecondary),
+		).To(Equal(1.0))
+		Expect(
+			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassPrimary),
+		).To(Equal(0.0))
+		Expect(
+			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassUnclassified),
+		).To(Equal(0.0))
+	})
+
+	It("leaves the response body readable for the caller after classifying", func() {
+		const body = `{"message":"API rate limit exceeded"}`
+		resp := newResponseWithBody(
+			http.StatusTooManyRequests,
+			map[string]string{"X-RateLimit-Remaining": "0"},
+			body,
+		)
+		rec.Record(newRequest("https://api.github.com/repos/o/r"), resp, nil)
+
+		read, err := io.ReadAll(resp.Body)
+		Expect(err).NotTo(HaveOccurred())
+		Expect(string(read)).To(Equal(body))
+		Expect(
+			rateLimitedValue(rec, labels, pkg.GitHubAPIBucketCore, pkg.GitHubAPIClassPrimary),
 		).To(Equal(1.0))
 	})
 
