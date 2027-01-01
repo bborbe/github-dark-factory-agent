@@ -45,7 +45,11 @@ const (
 var (
 	githubAPIBuckets  = []string{GitHubAPIBucketCore, GitHubAPIBucketSearch, GitHubAPIBucketGraphQL}
 	githubAPIOutcomes = []string{githubAPIOutcomeSuccess, githubAPIOutcomeError}
-	githubAPIClasses  = []string{GitHubAPIClassPrimary, GitHubAPIClassSecondary, GitHubAPIClassUnclassified}
+	githubAPIClasses  = []string{
+		GitHubAPIClassPrimary,
+		GitHubAPIClassSecondary,
+		GitHubAPIClassUnclassified,
+	}
 )
 
 // GitHubAPILabels are the per-process label values stamped on every GitHub API
